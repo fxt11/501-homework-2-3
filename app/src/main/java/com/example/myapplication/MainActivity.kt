@@ -4,12 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -21,7 +19,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.myapplication.ui.theme.MyApplicationTheme
@@ -54,7 +51,7 @@ fun KotlinPracticeScreen(modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text(text = "Animal Image Display")
+        Text(text = "Animal Description Display")
         
         // Input field for animal name
         OutlinedTextField(
@@ -65,29 +62,19 @@ fun KotlinPracticeScreen(modifier: Modifier = Modifier) {
         )
         
         // Combined functionality: when expression + ?.let
-        // Only show image if input is not empty
+        // Only show description if input is not empty
         animalInput.takeIf { it.isNotBlank() }?.let { input ->
-            val animalImage = when(input.lowercase()) {
-                "cat" -> R.drawable.ic_launcher_foreground // Using default icon as placeholder
-                "dog" -> R.drawable.ic_launcher_foreground
-                "fish" -> R.drawable.ic_launcher_foreground
+            val animalDescription = when(input.lowercase()) {
+                "cat" -> "Meow! I'm a cat!"
+                "dog" -> "Woof! I'm a dog!"
+                "fish" -> "Blub! I'm a fish!"
                 else -> null
             }
             
-            animalImage?.let { imageRes ->
+            animalDescription?.let { description ->
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(text = "You entered: $input")
-                    Image(
-                        painter = painterResource(id = imageRes),
-                        contentDescription = input,
-                        modifier = Modifier.size(100.dp)
-                    )
-                    Text(text = when(input.lowercase()) {
-                        "cat" -> "🐱 Meow! I'm a cat!"
-                        "dog" -> "🐶 Woof! I'm a dog!"
-                        "fish" -> "🐠 Blub! I'm a fish!"
-                        else -> "Unknown animal"
-                    })
+                    Text(text = description)
                 }
             } ?: run {
                 Text(text = "Unknown animal: $input")
